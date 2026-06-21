@@ -1,0 +1,19 @@
+﻿using MauiApp.ViewModels;
+
+[QueryProperty("ProductId", "productId")]
+public partial class AdminProductEditPage : ContentPage
+{
+    public AdminProductEditPage(AdminProductViewModel vm)
+    {
+        InitializeComponent();
+        BindingContext = vm;
+    }
+
+    public string ProductId
+    {
+        set
+        {
+            ((AdminProductViewModel)BindingContext).LoadFromId(value);
+        }
+    }
+}

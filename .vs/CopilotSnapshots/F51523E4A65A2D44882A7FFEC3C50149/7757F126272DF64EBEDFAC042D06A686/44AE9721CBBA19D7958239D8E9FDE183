@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp"
+    Title="MauiApp">
+
+    <FlyoutItem Title="Shop">
+        <ShellContent Title="Products" ContentTemplate="{DataTemplate local:Views.ProductsPage}" Route="products" />
+        <ShellContent Title="Cart" ContentTemplate="{DataTemplate local:Views.CartPage}" Route="cart" />
+    </FlyoutItem>
+
+    <ShellContent Title="Login" ContentTemplate="{DataTemplate local:Views.LoginPage}" Route="login" />
+    <ShellContent Title="Register" ContentTemplate="{DataTemplate local:Views.RegisterPage}" Route="register" />
+
+
+</Shell>

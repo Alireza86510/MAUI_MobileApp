@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels"
+             x:Class="MauiApp.Views.ProfilePage"
+             Title="Profile">
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="16">
+            <Frame CornerRadius="60" WidthRequest="100" HeightRequest="100" Padding="0" HasShadow="False" BorderColor="{StaticResource Primary}" HorizontalOptions="Center">
+                <Label Text="{Binding Username, Converter={StaticResource FirstLetterConverter}}" FontSize="40" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" FontFamily="OpenSansSemibold" />
+            </Frame>
+
+            <Label Text="{Binding Username}" Style="{StaticResource Headline}" />
+            <Label Text="Manage your profile" Style="{StaticResource SubHeadline}" Margin="0,0,0,8" />
+
+            <Frame CornerRadius="16" Padding="20" HasShadow="False" BorderColor="Transparent" BackgroundColor="{AppThemeBinding Light=#F5F3F7, Dark=#2B2930}">
+                <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Username" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}" />
+                        <Entry Text="{Binding Username}" IsReadOnly="True" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="New Password" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}" />
+                        <Entry Text="{Binding Password}" Placeholder="Enter new password" IsPassword="True" />
+                    </VerticalStackLayout>
+
+                    <Button Text="Update Password" Command="{Binding SaveCommand}" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,29 @@
+﻿using MauiApp.Models;
+using MauiApp.ViewModels;
+
+namespace MauiApp.Views;
+
+public partial class ProductsPage : ContentPage
+{
+    public ProductsPage(ProductsViewModel vm)
+    {
+        InitializeComponent();
+        BindingContext = vm;
+    }
+
+    private async void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.CurrentSelection.FirstOrDefault() is Product p)
+        {
+            await Shell.Current.GoToAsync($"productdetail?productId={p.Id}");
+        }
+    }
+
+    private async void OnViewClicked(object sender, EventArgs e)
+    {
+        if (sender is Button b && b.CommandParameter is string id)
+        {
+            await Shell.Current.GoToAsync($"productdetail?productId={id}");
+        }
+    }
+}

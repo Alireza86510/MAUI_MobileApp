@@ -1,0 +1,19 @@
+﻿using MauiApp.Models;
+using MauiApp.Services;
+
+namespace MauiApp.ViewModels;
+
+public class ProductDetailViewModel : BaseViewModel
+{
+    private readonly ICartService _cartService;
+    private Product? _product;
+
+    public ProductDetailViewModel(ICartService cartService)
+    {
+        _cartService = cartService;
+        AddToCartCommand = new Command(() => { if (Product != null) _cartService.AddToCart(Product); });
+    }
+
+    public Product? Product { get => _product; set => SetProperty(ref _product, value); }
+    public Command AddToCartCommand { get; }
+}

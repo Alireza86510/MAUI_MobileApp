@@ -1,0 +1,50 @@
+﻿namespace MauiApp
+{
+    public partial class AppShell : Shell
+    {
+        public AppShell()
+        {
+            InitializeComponent();
+            Routing.RegisterRoute("productdetail", typeof(Views.ProductDetailPage));
+            Routing.RegisterRoute("products", typeof(Views.ProductsPage));
+            Routing.RegisterRoute("cart", typeof(Views.CartPage));
+            Routing.RegisterRoute("login", typeof(Views.LoginPage));
+            Routing.RegisterRoute("register", typeof(Views.RegisterPage));
+            Routing.RegisterRoute("profile", typeof(Views.ProfilePage));
+
+            Microsoft.Maui.Controls.MessagingCenter.Subscribe<Services.AuthService>(this, "AuthChanged", (s) =>
+            {
+                UpdateShellItems();
+            });
+
+            UpdateShellItems();
+        }
+
+        private void UpdateShellItems()
+        {
+            var auth = ServiceProviderHolder.ServiceProvider?.GetService<Services.IAuthService>();
+            var logged = auth?.IsLoggedIn ?? false;
+
+            // Show/hide login/register/logout/profile
+            var loginItem = this.Items.FirstOrDefault(i => i.Route == "login");
+            var registerItem = this.Items.FirstOrDefault(i => i.Route == "register");
+            var logout = this.Items.FirstOrDefault(i => i is MenuItem mi && mi.Text == "Logout");
+            var profile = this.Items.FirstOrDefault(i => i.Route == "profile");
+
+            if (loginItem != null) loginItem.IsVisible = !logged;
+            if (registerItem != null) registerItem.IsVisible = !logged;
+            if (logout != null) logout.IsVisible = logged;
+            if (profile != null) profile.IsVisible = logged;
+        }
+
+        private async void OnLogoutClicked(object sender, EventArgs e)
+        {
+            var auth = ServiceProviderHolder.ServiceProvider?.GetService<Services.IAuthService>();
+            if (auth != null)
+            {
+                await auth.LogoutAsync();
+                await Shell.Current.GoToAsync("//login");
+            }
+        }
+    }
+}

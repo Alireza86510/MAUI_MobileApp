@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels"
+             x:Class="MauiApp.Views.AdminProductEditPage"
+             Title="Edit Product">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="{Binding Product.Id, StringFormat='{0}'}" Style="{StaticResource SectionTitle}" IsVisible="False" />
+            <Frame CornerRadius="16" Padding="20" HasShadow="False" BorderColor="Transparent" BackgroundColor="{AppThemeBinding Light=#F5F3F7, Dark=#2B2930}">
+                <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Product Name" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}" />
+                        <Entry Text="{Binding Product.Name}" Placeholder="Enter product name" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Description" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}" />
+                        <Editor Text="{Binding Product.Description}" Placeholder="Enter product description" HeightRequest="100" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Price" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}" />
+                        <Entry Text="{Binding PriceText}" Placeholder="0.00" Keyboard="Numeric" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Image" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}" />
+                        <Entry Text="{Binding Product.ImageUrl}" Placeholder="Image URL or file path" />
+                        <Border StrokeShape="RoundRectangle 8" StrokeThickness="0" BackgroundColor="{AppThemeBinding Light=#EDE7F6, Dark=#3E3A40}" Margin="0,4" HeightRequest="180">
+                            <Image Source="{Binding ImagePreviewSource}" Aspect="AspectFit" HeightRequest="180" />
+                        </Border>
+                        <Button Text="Pick from Gallery" Command="{Binding PickImageCommand}" 
+                                BackgroundColor="{StaticResource Secondary}" TextColor="White" FontSize="14"
+                                HeightRequest="40" />
+                    </VerticalStackLayout>
+
+                    <Button Text="Save Product" Command="{Binding SaveCommand}" Margin="0,8,0,0" FontSize="16" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

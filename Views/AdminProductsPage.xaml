@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels"
+             x:Class="MauiApp.Views.AdminProductsPage"
+             Title="Admin">
+    <Grid RowDefinitions="Auto,*" Padding="12">
+        <Frame CornerRadius="16" Padding="16,12" HasShadow="False" BorderColor="Transparent" BackgroundColor="{AppThemeBinding Light=#F5F3F7, Dark=#2B2930}">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Product Management" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="+ Add Product" Command="{Binding AddCommand}" FontSize="13" Padding="16,8" CornerRadius="16" />
+            </Grid>
+        </Frame>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Products}" Margin="0,8,0,0">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="40" Spacing="8">
+                    <Label Text="No products" FontSize="18" FontFamily="OpenSansSemibold" HorizontalOptions="Center" TextColor="{StaticResource Gray300}" />
+                    <Label Text="Add your first product to get started" FontSize="14" HorizontalOptions="Center" TextColor="{StaticResource Gray300}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Delete" BackgroundColor="{StaticResource Error}" Invoked="OnSwipeDelete" CommandParameter="{Binding Id}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Frame Style="{StaticResource CardFrame}">
+                            <Grid ColumnDefinitions="60,*,Auto,Auto" ColumnSpacing="12">
+                                <Frame CornerRadius="10" Padding="0" HasShadow="False" BorderColor="Transparent" HeightRequest="52" WidthRequest="52" VerticalOptions="Center">
+                                    <Image Source="{Binding ImageUrl, Converter={StaticResource ImagePathConverter}}" Aspect="AspectFill" HeightRequest="52" WidthRequest="52" />
+                                </Frame>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding Name}" LineBreakMode="TailTruncation" FontFamily="OpenSansSemibold" FontSize="15" />
+                                    <Label Text="{Binding Price, StringFormat='{0:C}'}" Style="{StaticResource ProductPrice}" FontSize="13" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="2" Text="Edit" CommandParameter="{Binding Id}" Clicked="OnEditClicked" FontSize="12" Padding="12,6" CornerRadius="14" MinimumHeightRequest="32" />
+                                <Button Grid.Column="3" Text="Delete" Clicked="OnDeleteClicked" Style="{StaticResource DangerButton}" FontSize="12" Padding="12,6" CornerRadius="14" MinimumHeightRequest="32" />
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

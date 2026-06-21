@@ -1,0 +1,23 @@
+﻿using MauiApp.Models;
+using MauiApp.Services;
+
+namespace MauiApp.ViewModels;
+
+public class CartViewModel : BaseViewModel
+{
+    private readonly ICartService _cartService;
+
+    public CartViewModel(ICartService cartService)
+    {
+        _cartService = cartService;
+        Items = new ObservableCollection<Product>(_cartService.Items);
+        ClearCommand = new Command(() => { _cartService.Clear(); Items.Clear(); OnPropertyChanged(nameof(Total)); });
+    }
+
+    public ObservableCollection<Product> Items { get; }
+    public decimal Total => _cartService.Total;
+    public Command ClearCommand { get; }
+
+    protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
+    public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+}

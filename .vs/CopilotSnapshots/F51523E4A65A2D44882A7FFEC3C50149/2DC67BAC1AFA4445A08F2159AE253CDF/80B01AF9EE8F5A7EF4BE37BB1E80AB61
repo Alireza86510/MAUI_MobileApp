@@ -1,0 +1,57 @@
+﻿using MauiApp.Models;
+using MauiApp.Data;
+using System.IO;
+using Microsoft.Maui.Controls;
+
+namespace MauiApp.ViewModels;
+
+public class AdminProductViewModel : BaseViewModel
+{
+    private readonly AppDb _db;
+    private Product _product = new();
+
+    public AdminProductViewModel()
+    {
+        var dbPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "appdata.db3");
+        _db = new AppDb(dbPath);
+        SaveCommand = new Command(Save);
+    }
+
+    public Product Product { get => _product; set => SetProperty(ref _product, value); }
+    public Command SaveCommand { get; }
+
+    public string PriceText
+    {
+        get => Product.Price.ToString();
+        set
+        {
+            if (decimal.TryParse(value, out var d))
+            {
+                Product.Price = d;
+            }
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(PriceText)));
+        }
+    }
+
+    public void LoadFromId(string? id)
+    {
+        if (string.IsNullOrEmpty(id))
+        {
+            Product = new Product();
+            return;
+        }
+
+        var p = _db.GetProduct(id);
+        if (p != null) Product = p;
+    }
+
+    private void Save()
+    {
+        if (string.IsNullOrEmpty(Product.Id)) Product.Id = Guid.NewGuid().ToString();
+        var exists = _db.GetProduct(Product.Id) != null;
+        if (exists) _db.UpdateProduct(Product);
+        else _db.AddProduct(Product);
+        // navigate back to admin list (absolute)
+        Shell.Current.GoToAsync("///admin");
+    }
+}

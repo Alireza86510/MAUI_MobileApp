@@ -1,0 +1,39 @@
+﻿using MauiApp.Models;
+using MauiApp.Data;
+using System.Collections.ObjectModel;
+using System.IO;
+using Microsoft.Maui.Controls;
+
+namespace MauiApp.ViewModels;
+
+public class AdminProductsViewModel : BaseViewModel
+{
+    private readonly AppDb _db;
+    public ObservableCollection<Product> Products { get; } = new();
+
+    public AdminProductsViewModel()
+    {
+        var dbPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "appdata.db3");
+        _db = new AppDb(dbPath);
+        Load();
+        AddCommand = new Command(async () => await Shell.Current.GoToAsync("admin/edit"));
+        EditCommand = new Command<string>(async (id) => await Shell.Current.GoToAsync($"admin/edit?productId={id}"));
+        DeleteCommand = new Command<Product>(Delete);
+    }
+
+    public Command AddCommand { get; }
+    public Command<string> EditCommand { get; }
+    public Command<Product> DeleteCommand { get; }
+
+    private void Load()
+    {
+        Products.Clear();
+        foreach (var p in _db.GetProducts()) Products.Add(p);
+    }
+
+    private void Delete(Product p)
+    {
+        _db.DeleteProduct(p);
+        Products.Remove(p);
+    }
+}

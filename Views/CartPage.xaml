@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels"
+             x:Class="MauiApp.Views.CartPage"
+             Title="Cart">
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView ItemsSource="{Binding Items}" ItemsLayout="VerticalList">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="40" Spacing="8">
+                    <Label Text="Your cart is empty" FontSize="20" FontFamily="OpenSansSemibold" HorizontalOptions="Center" TextColor="{StaticResource Gray300}" />
+                    <Label Text="Browse products and add items to get started" FontSize="14" HorizontalOptions="Center" TextColor="{StaticResource Gray300}" />
+                    <Button Text="Go Shopping" Clicked="OnGoShoppingClicked" Style="{StaticResource SecondaryButton}" HorizontalOptions="Center" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardFrame}">
+                        <Grid ColumnDefinitions="*,Auto" Padding="4">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Name}" Style="{StaticResource ProductTitle}" />
+                                <Label Text="{Binding Price, StringFormat='{0:C}'}" Style="{StaticResource ProductPrice}" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Remove" Clicked="OnRemoveClicked" BackgroundColor="Transparent" TextColor="{StaticResource Error}" FontSize="13" Padding="8,4" VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Frame Grid.Row="1" CornerRadius="20" Padding="20,16" HasShadow="True" BorderColor="Transparent" Margin="12,8" BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2B2930}">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                <Label VerticalOptions="Center">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Total: " FontSize="18" TextColor="{StaticResource Gray400}" />
+                            <Span Text="{Binding Total, StringFormat='{0:C}'}" FontSize="22" FontFamily="OpenSansSemibold" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Button Grid.Column="1" Text="Clear" Command="{Binding ClearCommand}" Style="{StaticResource DangerButton}" Padding="16,8" FontSize="13" />
+            </Grid>
+        </Frame>
+    </Grid>
+</ContentPage>

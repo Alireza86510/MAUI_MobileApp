@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels"
+             x:Class="MauiApp.Views.RegisterPage"
+             Shell.NavBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="8" VerticalOptions="Center">
+            <Label Text="Create account" Style="{StaticResource Headline}" Margin="0,0,0,4" />
+            <Label Text="Join us today" Style="{StaticResource SubHeadline}" Margin="0,0,0,24" />
+
+            <Frame CornerRadius="16" Padding="20" HasShadow="False" BorderColor="Transparent" BackgroundColor="{AppThemeBinding Light=#F5F3F7, Dark=#2B2930}">
+                <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Username" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}" />
+                        <Entry Placeholder="Choose a username" Text="{Binding Username}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Password" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}" />
+                        <Entry Placeholder="Choose a password" IsPassword="True" Text="{Binding Password}" />
+                    </VerticalStackLayout>
+
+                    <Button Text="Create Account" Command="{Binding RegisterCommand}" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

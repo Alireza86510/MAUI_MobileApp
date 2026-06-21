@@ -1,0 +1,26 @@
+﻿using MauiApp.Models;
+using MauiApp.Data;
+using System.IO;
+
+namespace MauiApp.Services;
+
+public class ProductService : IProductService
+{
+    private readonly AppDb _db;
+
+    public ProductService()
+    {
+        var dbPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "appdata.db3");
+        _db = new AppDb(dbPath);
+    }
+
+    public Task<IEnumerable<Product>> GetProductsAsync()
+    {
+        return Task.FromResult(_db.GetProducts());
+    }
+
+    public Task<Product?> GetProductByIdAsync(string id)
+    {
+        return Task.FromResult(_db.GetProduct(id));
+    }
+}

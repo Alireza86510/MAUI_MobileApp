@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp.Views.AdminProductEditPage"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels">
+    <ContentPage.BindingContext>
+        <vm:AdminProductViewModel />
+    </ContentPage.BindingContext>
+    <VerticalStackLayout Padding="20" Spacing="12">
+        <Entry Text="{Binding Product.Name}" Placeholder="Name" />
+        <Entry Text="{Binding Product.Description}" Placeholder="Description" />
+        <Entry Text="{Binding Product.Price}" Placeholder="Price" Keyboard="Numeric" />
+        <Entry Text="{Binding Product.ImageUrl}" Placeholder="Image file or URL" />
+        <Button Text="Save" Command="{Binding SaveCommand}" />
+    </VerticalStackLayout>
+</ContentPage>

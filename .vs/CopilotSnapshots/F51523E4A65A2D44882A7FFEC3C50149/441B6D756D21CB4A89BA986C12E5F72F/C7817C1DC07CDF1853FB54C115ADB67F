@@ -1,0 +1,15 @@
+﻿namespace MauiApp
+{
+    public partial class AppShell : Shell
+    {
+        public AppShell()
+        {
+            InitializeComponent();
+            Routing.RegisterRoute("productdetail", typeof(Views.ProductDetailPage));
+            Routing.RegisterRoute("products", typeof(Views.ProductsPage));
+            Routing.RegisterRoute("cart", typeof(Views.CartPage));
+            Routing.RegisterRoute("login", typeof(Views.LoginPage));
+            Routing.RegisterRoute("register", typeof(Views.RegisterPage));
+        }
+    }
+}

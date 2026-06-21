@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels"
+             x:Class="MauiApp.Views.ProductDetailPage">
+    <ScrollView>
+        <StackLayout Padding="20">
+            <Label Text="{Binding Product.Name}" FontSize="24" FontAttributes="Bold" />
+            <Image Source="{Binding Product.ImageUrl}" HeightRequest="200" />
+            <Label Text="{Binding Product.Description}" />
+            <Label Text="{Binding Product.Price, StringFormat='Price: {0:C}'}" FontAttributes="Bold" />
+            <Button Text="Add to cart" Command="{Binding AddToCartCommand}" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

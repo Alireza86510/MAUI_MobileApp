@@ -1,0 +1,61 @@
+﻿namespace MauiApp
+{
+    public partial class AppShell : Shell
+    {
+        public AppShell()
+        {
+            InitializeComponent();
+            Routing.RegisterRoute("productdetail", typeof(Views.ProductDetailPage));
+            Routing.RegisterRoute("products", typeof(Views.ProductsPage));
+            Routing.RegisterRoute("cart", typeof(Views.CartPage));
+            Routing.RegisterRoute("login", typeof(Views.LoginPage));
+            Routing.RegisterRoute("register", typeof(Views.RegisterPage));
+            Routing.RegisterRoute("profile", typeof(Views.ProfilePage));
+            Routing.RegisterRoute("logout", typeof(Views.LogoutPage));
+            Routing.RegisterRoute("admin", typeof(Views.AdminProductsPage));
+            Routing.RegisterRoute("admin/edit", typeof(Views.AdminProductEditPage));
+            UpdateShellItems();
+        }
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            var auth = ServiceProviderHolder.ServiceProvider?.GetService<Services.IAuthService>();
+            if (auth != null)
+            {
+                auth.AuthStateChanged += () => UpdateShellItems();
+            }
+            UpdateShellItems();
+        }
+
+        private void UpdateShellItems()
+        {
+            var auth = ServiceProviderHolder.ServiceProvider?.GetService<Services.IAuthService>();
+            var logged = auth?.IsLoggedIn ?? false;
+
+            // Show/hide login/register/logout/profile
+            // Shell items: find by Route or x:Name
+            var loginItem = this.Items.SelectMany(si => si.Items).FirstOrDefault(sc => sc.Route == "login");
+            var registerItem = this.Items.SelectMany(si => si.Items).FirstOrDefault(sc => sc.Route == "register");
+            var profileItem = this.Items.SelectMany(si => si.Items).FirstOrDefault(sc => sc.Route == "profile");
+            var logoutItem = this.Items.SelectMany(si => si.Items).FirstOrDefault(sc => sc.Route == "logout");
+            var adminItem = this.Items.SelectMany(si => si.Items).FirstOrDefault(sc => sc.Route == "admin");
+
+            if (loginItem != null) loginItem.IsVisible = !logged;
+            if (registerItem != null) registerItem.IsVisible = !logged;
+            if (profileItem != null) profileItem.IsVisible = logged;
+            if (logoutItem != null) logoutItem.IsVisible = logged;
+            if (adminItem != null) adminItem.IsVisible = logged && (ServiceProviderHolder.ServiceProvider?.GetService<Services.IAuthService>()?.IsAdmin ?? false);
+        }
+
+        private async void OnLogoutClicked(object sender, EventArgs e)
+        {
+            var auth = ServiceProviderHolder.ServiceProvider?.GetService<Services.IAuthService>();
+            if (auth != null)
+            {
+                await auth.LogoutAsync();
+                await Shell.Current.GoToAsync("//login");
+            }
+        }
+    }
+}

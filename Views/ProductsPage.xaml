@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels"
+             xmlns:local="clr-namespace:MauiApp"
+             x:Class="MauiApp.Views.ProductsPage"
+             x:Name="ProductsPageRoot"
+             Title="Shop">
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" Padding="0,0,8,0">
+            <Label Text="Shop" VerticalOptions="Center" FontSize="20" FontFamily="OpenSansSemibold" TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource PrimaryDark}}" />
+            <Button x:Name="LoginBtn" Grid.Column="1" Text="Log in" Clicked="OnLoginClicked" BackgroundColor="Transparent" TextColor="{StaticResource Primary}" FontSize="13" Padding="8,4" />
+            <Button x:Name="RegisterBtn" Grid.Column="2" Text="Sign up" Clicked="OnRegisterClicked" BackgroundColor="Transparent" TextColor="{StaticResource Primary}" FontSize="13" Padding="8,4" />
+            <Button x:Name="ProfileBtn" Grid.Column="1" Text="Profile" Clicked="OnProfileClicked" BackgroundColor="Transparent" TextColor="{StaticResource Primary}" FontSize="13" Padding="8,4" IsVisible="False" />
+            <Button x:Name="AdminBtn" Grid.Column="2" Text="Admin" Clicked="OnAdminClicked" BackgroundColor="Transparent" TextColor="{StaticResource Error}" FontSize="13" Padding="8,4" IsVisible="False" />
+            <Button x:Name="LogoutBtn" Grid.Column="3" Text="Logout" Clicked="OnLogoutClicked" BackgroundColor="Transparent" TextColor="{StaticResource Gray400}" FontSize="13" Padding="8,4" IsVisible="False" />
+        </Grid>
+    </Shell.TitleView>
+    <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+        <CollectionView ItemsSource="{Binding Products}" SelectionMode="Single" SelectionChanged="OnSelectionChanged" ItemsLayout="VerticalList">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="40">
+                    <Label Text="No products yet" FontSize="18" HorizontalOptions="Center" TextColor="{StaticResource Gray300}" />
+                    <Label Text="Check back later for new arrivals" FontSize="14" HorizontalOptions="Center" TextColor="{StaticResource Gray300}" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardFrame}">
+                        <Grid ColumnDefinitions="120,*" RowDefinitions="*">
+                            <Frame CornerRadius="12" Padding="0" HasShadow="False" BorderColor="Transparent" HeightRequest="100" WidthRequest="112" VerticalOptions="Center">
+                                <Image Source="{Binding ImageUrl, Converter={StaticResource ImagePathConverter}}" Aspect="AspectFill" HeightRequest="100" WidthRequest="112" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Padding="8,0,0,0" VerticalOptions="Center" Spacing="4">
+                                <Label Text="{Binding Name}" Style="{StaticResource ProductTitle}" />
+                                <Label Text="{Binding Description}" Style="{StaticResource ProductDescription}" />
+                                <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,4,0,0">
+                                    <Label Text="{Binding Price, StringFormat='{0:C}'}" Style="{StaticResource ProductPrice}" VerticalOptions="Center" />
+                                    <Button Grid.Column="1" Text="View" CommandParameter="{Binding Id}" Clicked="OnViewClicked" FontSize="12" Padding="12,6" CornerRadius="14" MinimumHeightRequest="32" Margin="4,0" />
+                                    <Button Grid.Column="2" Text="Edit" CommandParameter="{Binding Id}" Clicked="OnEditProductClicked" FontSize="12" Padding="12,6" CornerRadius="14" MinimumHeightRequest="32" Margin="4,0"
+                                            IsVisible="{Binding Source={x:Reference ProductsPageRoot}, Path=BindingContext.IsAdmin}"
+                                            Style="{StaticResource SecondaryButton}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

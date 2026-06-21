@@ -1,0 +1,60 @@
+﻿using MauiApp.Models;
+using MauiApp.Data;
+using Microsoft.Maui.Storage;
+using System.IO;
+
+namespace MauiApp.Services;
+
+public class AuthService : IAuthService
+{
+    private const string CurrentUserKey = "demo_current_user";
+    private readonly AppDb _db;
+
+    public AuthService()
+    {
+        var dbPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "appdata.db3");
+        _db = new AppDb(dbPath);
+    }
+
+    public bool IsLoggedIn => !string.IsNullOrEmpty(Preferences.Get(CurrentUserKey, string.Empty));
+    public string? CurrentUsername => Preferences.Get(CurrentUserKey, null);
+
+    public Task<bool> RegisterAsync(string username, string password)
+    {
+        if (_db.GetUser(username) != null)
+            return Task.FromResult(false);
+
+        _db.AddUser(new User { Username = username, Password = password });
+        Preferences.Set(CurrentUserKey, username);
+        AuthStateChanged?.Invoke();
+        return Task.FromResult(true);
+    }
+
+    public Task<bool> LoginAsync(string username, string password)
+    {
+        var found = _db.GetUser(username);
+        if (found != null && found.Password == password)
+        {
+            Preferences.Set(CurrentUserKey, found.Username);
+            AuthStateChanged?.Invoke();
+            return Task.FromResult(true);
+        }
+        return Task.FromResult(false);
+    }
+
+    public Task LogoutAsync()
+    {
+        Preferences.Remove(CurrentUserKey);
+        AuthStateChanged?.Invoke();
+        return Task.CompletedTask;
+    }
+
+    public Task<bool> UpdatePasswordAsync(string username, string newPassword)
+    {
+        var user = _db.GetUser(username);
+        if (user == null) return Task.FromResult(false);
+        user.Password = newPassword;
+        _db.UpdateUser(user);
+        return Task.FromResult(true);
+    }
+}

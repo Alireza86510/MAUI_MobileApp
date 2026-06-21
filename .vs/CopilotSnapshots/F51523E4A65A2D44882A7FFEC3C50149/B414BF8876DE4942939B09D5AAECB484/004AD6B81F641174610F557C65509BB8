@@ -1,0 +1,29 @@
+﻿using MauiApp.Models;
+using MauiApp.ViewModels;
+
+namespace MauiApp.Views;
+
+public partial class AdminProductsPage : ContentPage
+{
+    public AdminProductsPage(AdminProductsViewModel vm)
+    {
+        InitializeComponent();
+        BindingContext = vm;
+    }
+
+    private async void OnEditClicked(object sender, EventArgs e)
+    {
+        if (sender is Button b && b.CommandParameter is string id)
+        {
+            await Shell.Current.GoToAsync($"///admin/edit?productId={id}");
+        }
+    }
+
+    private void OnDeleteClicked(object sender, EventArgs e)
+    {
+        if (sender is Button b && b.BindingContext is Product p)
+        {
+            ((AdminProductsViewModel)BindingContext).DeleteCommand.Execute(p);
+        }
+    }
+}

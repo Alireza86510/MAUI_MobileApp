@@ -1,0 +1,45 @@
+﻿using MauiApp.Models;
+using MauiApp.ViewModels;
+
+namespace MauiApp.Views;
+
+public partial class AdminProductsPage : ContentPage
+{
+    public AdminProductsPage()
+    {
+        InitializeComponent();
+        var auth = ServiceProviderHolder.ServiceProvider?.GetService<Services.IAuthService>();
+        if (auth == null || !auth.IsLoggedIn || !auth.IsAdmin)
+        {
+            // not allowed
+            MainThread.BeginInvokeOnMainThread(async () => await Shell.Current.DisplayAlert("Access denied", "Admin access required", "OK"));
+            MainThread.BeginInvokeOnMainThread(async () => await Shell.Current.GoToAsync("//products"));
+            return;
+        }
+
+        var vm = ServiceProviderHolder.ServiceProvider?.GetService<AdminProductsViewModel>() ?? new AdminProductsViewModel();
+        BindingContext = vm;
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        ((AdminProductsViewModel)BindingContext).Load();
+    }
+
+    private async void OnEditClicked(object sender, EventArgs e)
+    {
+        if (sender is Button b && b.CommandParameter is string id)
+        {
+            await Shell.Current.GoToAsync($"///admin/edit?productId={id}");
+        }
+    }
+
+    private void OnDeleteClicked(object sender, EventArgs e)
+    {
+        if (sender is Button b && b.BindingContext is Product p)
+        {
+            ((AdminProductsViewModel)BindingContext).DeleteCommand.Execute(p);
+        }
+    }
+}
